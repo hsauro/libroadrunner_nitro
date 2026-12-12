@@ -837,20 +837,12 @@ enters a fit as a prior, which acts as one more data point (section~\ref{sec:pri
 intervals that include it. Where the data determine the parameter, a sample gives the same interval. Where they do
 not, a sample mostly shows the shape of the prior, which was known before.
 
-\paragraph{When sampling is worth its cost.}
-\begin{itemize}
-  \item \textbf{Hierarchical models.} The same pathway measured in 50 single cells: each cell has rate constants of
-        its own, all drawn from one population with a mean and a spread, and the question is often the population's
-        (how much does $k_1$ vary between cells?). A hierarchical model fits both levels together, each cell's
-        parameters and the population's, which means averaging over every cell's parameters: hard by optimization,
-        natural for a sampler. This is the case where sampling is the practical tool (roadrunner\_nitro does not fit
-        hierarchical models yet).
-  \item \textbf{Uncertainty of predictions.} A prediction, such as the curve at a time where nothing was measured,
-        depends on all the parameters together, including how they trade off: if $k_1$ and $k_2$ can only be high
-        together or low together, the prediction can be precise although neither parameter is. Its uncertainty needs
-        many parameter sets that fit the data, and the model run at each. A posterior sample is one source of such
-        sets (section~\ref{sec:posteriorbands}); a bootstrap ensemble is another (section~\ref{sec:bands}).
-\end{itemize}
+\paragraph{When sampling may be worth its cost.} For the uncertainty of a prediction, such as the curve at a time
+where nothing was measured. A prediction depends on all the parameters together, including how they trade off: if
+$k_1$ and $k_2$ can only be high together or low together, the prediction can be precise although neither parameter
+is. Its uncertainty needs many parameter sets that fit the data, and the model run at each. A posterior sample is one
+source of such sets (section~\ref{sec:posteriorbands}); a bootstrap ensemble is another, usually cheaper
+(section~\ref{sec:bands}).
 
 \paragraph{Costs at a glance.}
 
