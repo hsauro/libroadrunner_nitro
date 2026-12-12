@@ -837,12 +837,11 @@ enters a fit as a prior, which acts as one more data point (section~\ref{sec:pri
 intervals that include it. Where the data determine the parameter, a sample gives the same interval. Where they do
 not, a sample mostly shows the shape of the prior, which was known before.
 
-\paragraph{When sampling may be worth its cost.} For the uncertainty of a prediction, such as the curve at a time
-where nothing was measured. A prediction depends on all the parameters together, including how they trade off: if
-$k_1$ and $k_2$ can only be high together or low together, the prediction can be precise although neither parameter
-is. Its uncertainty needs many parameter sets that fit the data, and the model run at each. A posterior sample is one
-source of such sets (section~\ref{sec:posteriorbands}); a bootstrap ensemble is another, usually cheaper
-(section~\ref{sec:bands}).
+\paragraph{In short.} For the uncertainty of the parameters of a systems biology model, and of its predictions,
+sampling adds nothing that profiles and the bootstrap do not give, and it costs far more. Prediction bands come
+from the linear (Fisher) approximation or from a bootstrap ensemble (section~\ref{sec:bands}), whose parameter sets
+are each a complete fit to the data. Sampling remains available, for a reader who wants a posterior for its own
+sake.
 
 \paragraph{Costs at a glance.}
 
